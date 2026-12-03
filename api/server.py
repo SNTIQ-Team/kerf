@@ -22,7 +22,7 @@ from api.main import app as kerf, search_contract
 
 SERVICE_INDEX = {
     "service": "kerf-api",
-    "operator": "SNTIQ n.e.V. — https://sntiq.com",
+    "operator": "SNTIQ — https://sntiq.com",
     "dataset": "https://github.com/SNTIQ-Team/kerf",
     "docs": "/docs",
     "endpoints": [
@@ -134,7 +134,10 @@ INDEX_HTML = """<!doctype html>
   a { color: #4d8dff; text-decoration: none; }
   a:hover { color: #7fabff; text-decoration: underline; }
   footer { margin-top: 36px; padding-top: 18px; font-size: 13.5px; color: #6b7280;
-           border-top: 1px solid rgba(255,255,255,.07); }
+           border-top: 1px solid rgba(255,255,255,.07);
+           display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+           gap: 0.35rem 1.25rem; }
+  footer .operator { flex-basis: 100%; text-align: center; }
   footer a { color: #9aa3b2; }
   @media (max-width: 480px) { main { padding: 36px 18px; } h1 { font-size: 24px; } }
 </style>
@@ -185,9 +188,9 @@ INDEX_HTML = """<!doctype html>
     <tr><td class="ep"><a href="digest">/digest</a></td><td class="what">LLM digest of legislative activity (experimental)</td></tr>
   </table>
   <footer>
-    <a href="docs">Interactive docs</a> &nbsp;·&nbsp;
-    <a href="https://github.com/SNTIQ-Team/kerf">Dataset</a> &nbsp;·&nbsp;
-    operated by <a href="https://sntiq.com">SNTIQ&nbsp;n.e.V.</a>
+    <span class="operator"><a href="https://sntiq.com" aria-label="Operated by SNTIQ">SNTIQ</a></span>
+    <a href="docs">Interactive docs</a>
+    <a href="https://github.com/SNTIQ-Team/kerf">Dataset</a>
   </footer>
 </main>
 </body>
